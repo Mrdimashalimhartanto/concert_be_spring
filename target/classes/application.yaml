@@ -1,0 +1,63 @@
+server:
+  port: 8080
+  error:
+    include-message: always
+    include-binding-errors: always
+    include-stacktrace: always
+
+spring:
+  application:
+    name: concert-ticketing
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/concert_db
+    username: postgres
+    password: "Admin@12345!"
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+
+  flyway:
+    enabled: true
+    baseline-on-migrate: true
+
+  jackson:
+    time-zone: Asia/Jakarta
+
+# ==========================
+# Custom App Configuration
+# ==========================
+app:
+  security:
+    enabled: true
+    jwt:
+      secret: "dT0n59LSb6BSqRgRAQ9uTjC/uM2sUzogPxbqXrJFOhI="
+      access-minutes: 60
+      refresh-days: 7
+
+    bootstrap-admin:
+      enabled: true
+      email: "admin@concert.local"
+      password: "Admin12345!"
+
+
+  ratelimit:
+    enabled: true
+    limit-per-minute: 100
+
+  idempotency:
+    enabled: true
+    ttl-hours: 12
+
+  validation:
+    strict-mode: true
+
+  logging:
+    request-log: true
